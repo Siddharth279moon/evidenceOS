@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evidenceos.local/schemas/evaluation-dataset-v1.json",
+  "title": "EvidenceOS versioned evaluation dataset",
+  "description": "Schema for development and held-out evidence-grounded evaluation cases.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_id", "dataset_version", "cases"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "dataset_id": { "$ref": "#/$defs/identifier" },
+    "dataset_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "description": { "type": "string", "minLength": 1 },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id", "query", "intent", "allowed_scope", "accepted_evidence_spans",
+        "expected_structured_values", "unanswerable", "language", "difficulty",
+        "scoring_rules", "dataset_split"
+      ],
+      "properties": {
+        "case_id": { "$ref": "#/$defs/identifier" },
+        "query": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "intent": {
+          "enum": [
+            "direct_fact", "location", "list", "comparison", "synthesis",
+            "conflict", "missing_information", "revision", "follow_up", "unanswerable"
+          ]
+        },
+        "allowed_scope": { "$ref": "#/$defs/allowedScope" },
+        "accepted_evidence_spans": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceSpan" }
+        },
+        "expected_structured_values": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/expectedValue" }
+        },
+        "unanswerable": { "type": "boolean" },
+        "language": { "enum": ["en", "de"] },
+        "difficulty": { "enum": ["easy", "medium", "hard", "adversarial"] },
+        "scoring_rules": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/scoringRule" }
+        },
+        "dataset_split": { "enum": ["development", "held_out"] },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "unanswerable": { "const": true } }, "required": ["unanswerable"] },
+          "then": {
+            "properties": {
+              "accepted_evidence_spans": { "maxItems": 0 },
+              "intent": { "enum": ["unanswerable", "missing_information"] }
+            }
+          },
+          "else": { "properties": { "accepted_evidence_spans": { "minItems": 1 } } }
+        }
+      ]
+    },
+    "allowedScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "document_version_ids"],
+      "properties": {
+        "project_id": { "$ref": "#/$defs/identifier" },
+        "document_version_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    },
+    "evidenceSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_version_id", "location", "exact_text"],
+      "properties": {
+        "document_version_id": { "$ref": "#/$defs/identifier" },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "enum": ["pdf_page", "docx_structure"] },
+            "page_number": { "type": "integer", "minimum": 1 },
+            "structural_path": { "type": "string", "minLength": 1 },
+            "section": { "type": "string", "minLength": 1 }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "kind": { "const": "pdf_page" } }, "required": ["kind"] },
+              "then": { "required": ["page_number"] },
+              "else": { "required": ["structural_path"] }
+            }
+          ]
+        },
+        "exact_text": { "type": "string", "minLength": 1 },
+        "character_start": { "type": "integer", "minimum": 0 },
+        "character_end": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "expectedValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "value", "comparison"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "value": {},
+        "unit": { "type": ["string", "null"] },
+        "comparison": { "enum": ["exact", "case_insensitive", "numeric", "set", "schema_only"] },
+        "numeric_tolerance": { "type": "number", "minimum": 0 }
+      }
+    },
+    "scoringRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "weight"],
+      "properties": {
+        "metric": {
+          "enum": [
+            "recall_at_1", "recall_at_3", "recall_at_5", "mrr", "ndcg",
+            "source_accuracy", "page_accuracy", "exact_value_accuracy", "unit_accuracy",
+            "citation_precision", "citation_recall", "requirement_f1", "conflict_f1",
+            "refusal_precision", "refusal_recall", "schema_validity", "unsupported_claim_rate"
+          ]
+        },
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "parameters": { "type": "object" }
+      }
+    }
+  }
+}

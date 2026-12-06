@@ -1,0 +1,274 @@
+name: evidenceos
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-evidenceos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-evidenceos_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-evidenceos}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/001-pgvector.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} && psql -U $${POSTGRES_USER} -d $${POSTGRES_DB} -tAc \"SELECT 1 FROM pg_extension WHERE extname='vector'\" | grep -q 1",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    networks: [evidenceos_internal]
+
+  redis:
+    image: redis:7.4.1-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_HOST_PORT:-16379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [evidenceos_internal]
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-evidenceos_dev_only}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-evidenceos_minio_dev_only}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:9000/minio/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    networks: [evidenceos_internal]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment: &application_environment
+      EVIDENCEOS_ENVIRONMENT: development
+      EVIDENCEOS_POSTGRES_DSN: postgresql://${POSTGRES_USER:-evidenceos}:${POSTGRES_PASSWORD:-evidenceos_dev_only}@postgres:5432/${POSTGRES_DB:-evidenceos}
+      EVIDENCEOS_REDIS_URL: redis://redis:6379/0
+      EVIDENCEOS_MINIO_HEALTH_URL: http://minio:9000/minio/health/ready
+      EVIDENCEOS_DEPENDENCY_TIMEOUT_SECONDS: 2.0
+      EVIDENCEOS_API_HOST: 0.0.0.0
+      EVIDENCEOS_API_PORT: 8000
+      EVIDENCEOS_OTLP_HTTP_ENDPOINT: http://otel-collector:4318
+      EVIDENCEOS_REGISTRATION_ENABLED: ${EVIDENCEOS_REGISTRATION_ENABLED:-true}
+      EVIDENCEOS_AUTH_SIGNING_SECRET: ${EVIDENCEOS_AUTH_SIGNING_SECRET:-evidenceos-development-signing-secret-change-me-only}
+      EVIDENCEOS_JWT_ALGORITHM: HS256
+      EVIDENCEOS_JWT_ISSUER: evidenceos-api
+      EVIDENCEOS_JWT_AUDIENCE: evidenceos-client
+      EVIDENCEOS_ACCESS_TOKEN_LIFETIME_SECONDS: 900
+      EVIDENCEOS_AUTH_CLOCK_SKEW_SECONDS: 5
+      EVIDENCEOS_PASSWORD_MIN_LENGTH: 12
+      EVIDENCEOS_PASSWORD_MAX_LENGTH: 1024
+      EVIDENCEOS_OBJECT_STORAGE_ENDPOINT_URL: http://minio:9000
+      EVIDENCEOS_OBJECT_STORAGE_REGION: us-east-1
+      EVIDENCEOS_OBJECT_STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER:-evidenceos_dev_only}
+      EVIDENCEOS_OBJECT_STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-evidenceos_minio_dev_only}
+      EVIDENCEOS_OBJECT_STORAGE_BUCKET: evidenceos-originals
+      EVIDENCEOS_OBJECT_STORAGE_SECURE: "false"
+      EVIDENCEOS_UPLOAD_MAX_BYTES: 26214400
+      EVIDENCEOS_UPLOAD_SPOOL_MAX_BYTES: 1048576
+      EVIDENCEOS_DOCX_MAX_ENTRIES: 2000
+      EVIDENCEOS_DOCX_MAX_UNCOMPRESSED_BYTES: 104857600
+      EVIDENCEOS_DOCX_MAX_ENTRY_BYTES: 26214400
+      EVIDENCEOS_DOCX_MAX_COMPRESSION_RATIO: 100
+      EVIDENCEOS_INGESTION_MAX_ATTEMPTS: 3
+      EVIDENCEOS_INGESTION_SOFT_TIME_LIMIT_SECONDS: 60
+      EVIDENCEOS_INGESTION_HARD_TIME_LIMIT_SECONDS: 90
+      EVIDENCEOS_EXTRACTION_MAX_PDF_PAGES: 500
+      EVIDENCEOS_EXTRACTION_MAX_DOCX_BLOCKS: 20000
+      EVIDENCEOS_EXTRACTION_MAX_TABLES: 2000
+      EVIDENCEOS_EXTRACTION_MAX_CELLS_PER_TABLE: 50000
+      EVIDENCEOS_EXTRACTION_MAX_OCR_PAGES: 50
+      EVIDENCEOS_EXTRACTION_MAX_OCR_PIXELS_PER_PAGE: 20000000
+      EVIDENCEOS_EXTRACTION_MAX_OCR_TOTAL_PIXELS: 250000000
+      EVIDENCEOS_EXTRACTION_OCR_TIMEOUT_SECONDS: 30
+      EVIDENCEOS_EXTRACTION_NATIVE_TEXT_MIN_CHARS: 24
+      EVIDENCEOS_EXTRACTION_NATIVE_TEXT_MIN_WORDS: 4
+      EVIDENCEOS_RERANKER_URL: http://reranker:8081
+      EVIDENCEOS_RERANKER_TIMEOUT_SECONDS: 2.0
+      EVIDENCEOS_RERANKER_CANDIDATE_LIMIT: 20
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      reranker:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    networks: [evidenceos_internal]
+
+  reranker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "evidenceos.reranking.api:app", "--host", "0.0.0.0", "--port", "8081", "--workers", "1"]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      EVIDENCEOS_RERANKER_MODEL_PATH: /app/models/ms-marco-MiniLM-L6-v2-233902d
+      EVIDENCEOS_RERANKER_BATCH_SIZE: 8
+      EVIDENCEOS_RERANKER_CONCURRENCY: 1
+      EVIDENCEOS_OTLP_HTTP_ENDPOINT: http://otel-collector:4318
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health/ready', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+    networks: [evidenceos_internal]
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      [
+        "celery",
+        "-A",
+        "evidenceos.worker:celery_app",
+        "worker",
+        "--loglevel=INFO",
+        "--concurrency=1",
+        "--hostname=worker@%h",
+      ]
+    environment: *application_environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "celery -A evidenceos.worker:celery_app inspect ping --destination worker@$$HOSTNAME --timeout 3 | grep -q pong",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    networks: [evidenceos_internal]
+
+  dispatcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "evidenceos.intake.dispatcher"]
+    environment: *application_environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from pathlib import Path; command=Path('/proc/1/cmdline').read_bytes(); assert b'evidenceos.intake.dispatcher' in command",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks: [evidenceos_internal]
+
+  prometheus:
+    image: prom/prometheus:v3.4.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml"]
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9090/-/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    networks: [evidenceos_internal]
+
+  grafana:
+    image: grafana/grafana:12.0.1
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-evidenceos_dev_only}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-evidenceos_grafana_dev_only}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:${GRAFANA_HOST_PORT:-33300}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks: [evidenceos_internal]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.128.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - ./infra/otel/collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "/otelcol-contrib", "validate", "--config=/etc/otelcol-contrib/config.yaml"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks: [evidenceos_internal]
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  grafana_data:
+
+networks:
+  evidenceos_internal:
+    driver: bridge

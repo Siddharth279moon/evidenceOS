@@ -1,0 +1,21 @@
+{
+  "uid": "evidenceos-local",
+  "title": "EvidenceOS local operations",
+  "tags": ["evidenceos", "p12"],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "API scrape health", "type": "stat", "gridPos": {"x": 0, "y": 0, "w": 6, "h": 5}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "up{job=\"evidenceos-api\"}", "refId": "A"}]},
+    {"id": 2, "title": "API p95 latency (s)", "type": "timeseries", "gridPos": {"x": 6, "y": 0, "w": 9, "h": 5}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le, route) (rate(evidenceos_http_request_duration_seconds_bucket{job=\"evidenceos-api\"}[5m])))", "legendFormat": "{{route}}", "refId": "A"}]},
+    {"id": 3, "title": "API 5xx rate", "type": "timeseries", "gridPos": {"x": 15, "y": 0, "w": 9, "h": 5}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(evidenceos_http_requests_total{job=\"evidenceos-api\",status=~\"5..\"}[5m]))", "refId": "A"}]},
+    {"id": 4, "title": "Pending queue depth", "type": "timeseries", "gridPos": {"x": 0, "y": 5, "w": 8, "h": 6}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "evidenceos_queue_depth{job=\"evidenceos-dispatcher\"}", "legendFormat": "{{queue}}", "refId": "A"}]},
+    {"id": 5, "title": "Oldest pending age (s)", "type": "timeseries", "gridPos": {"x": 8, "y": 5, "w": 8, "h": 6}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "evidenceos_queue_oldest_age_seconds{job=\"evidenceos-dispatcher\"}", "legendFormat": "{{queue}}", "refId": "A"}]},
+    {"id": 6, "title": "Worker retries/failures", "type": "timeseries", "gridPos": {"x": 16, "y": 5, "w": 8, "h": 6}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum by (task, event) (rate(evidenceos_worker_events_total{job=\"evidenceos-worker\"}[5m]))", "legendFormat": "{{task}} {{event}}", "refId": "A"}]},
+    {"id": 7, "title": "Retrieval stage p95 (s)", "type": "timeseries", "gridPos": {"x": 0, "y": 11, "w": 12, "h": 6}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le, stage) (rate(evidenceos_stage_duration_seconds_bucket{job=\"evidenceos-api\",stage=~\"lexical|dense|embedding|fusion|reranking|evidence_package\"}[5m])))", "legendFormat": "{{stage}}", "refId": "A"}]},
+    {"id": 8, "title": "Retrieval hits per query", "type": "timeseries", "gridPos": {"x": 12, "y": 11, "w": 6, "h": 6}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum by (method) (rate(evidenceos_retrieval_hits_sum{job=\"evidenceos-api\"}[5m])) / clamp_min(sum by (method) (rate(evidenceos_retrieval_hits_count{job=\"evidenceos-api\"}[5m])), 0.001)", "legendFormat": "{{method}}", "refId": "A"}]},
+    {"id": 9, "title": "Measured provider tokens", "type": "timeseries", "gridPos": {"x": 18, "y": 11, "w": 6, "h": 6}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum by (direction) (increase(evidenceos_provider_tokens_total{job=\"evidenceos-api\"}[1h]))", "legendFormat": "{{direction}}", "refId": "A"}]}
+  ]
+}

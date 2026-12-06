@@ -1,0 +1,11 @@
+{
+  "dataset_path": "evaluation/p10/dataset-v1.json",
+  "dataset_sha256": "0abed49d9954a85d464e28612afcbdf2f8cf1e9651a63d469f4cddbbb6902af9",
+  "source_kind": "synthetic_clean_room",
+  "source_count": 12,
+  "dataset_version": "p10-v1",
+  "held_out_labels_frozen": true,
+  "runner": "postgres_local_lexical_v1",
+  "ci_min_recall_at_3": 0.3,
+  "note": "No gold answer, intent, or citation is supplied to the runner. P08 fixture reports are contract tests, not measured answer quality."
+}

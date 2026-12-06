@@ -1,0 +1,67 @@
+{
+  "canonical_dataset_sha256": "cdec37a4834f838e35f285b47e0e03ed2bbf2ab3fbf7d742a5133204c89ee9e5",
+  "case_labels_sha256": "a1bcf4c0dab0122275702718624a3b0a3087d65acb04495c4b20776d6ea5d16c",
+  "corpus_sha256": "f3d36de945d3a02c091c48469066224a5e89d0e2c13a8b539e503ea5b3a3a5a1",
+  "counts": {
+    "answerable_cases": 54,
+    "corpus_passages": 46,
+    "development_cases": 36,
+    "documents": 27,
+    "held_out_cases": 24,
+    "unanswerable_cases": 6
+  },
+  "dataset_path": "evaluation/p07/benchmark-v2.json",
+  "dataset_version": "p07-v2.0.0",
+  "file_sha256": "f5cb41924d777de370d584940a878241e77b91297604712c64238bc000ca96d8",
+  "frozen_at": "2026-09-04T00:00:00Z",
+  "frozen_before_retrieval": true,
+  "held_out_examined": true,
+  "held_out_selection_rule": [
+    "tenant-isolation or filter-correctness failure rejects the pipeline",
+    "prioritize held-out MRR and Recall@3",
+    "reject source or location accuracy regression greater than 0.02",
+    "require complete fallback correctness",
+    "prefer the simpler pipeline when paired quality gain is below 0.02 or its paired bootstrap interval includes zero",
+    "consider p95 latency and peak memory after quality gates"
+  ],
+  "label_corrections": [],
+  "rrf_search_space": {
+    "candidate_depth": [
+      10,
+      20,
+      30,
+      50
+    ],
+    "dense_weight": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "lexical_weight": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "predeclared_configuration_count": 108,
+    "rank_constant": [
+      10,
+      30,
+      60
+    ]
+  },
+  "selected_rrf_parameters": {
+    "candidate_depth": 10,
+    "dense_weight": 1.0,
+    "lexical_weight": 1.0,
+    "rank_constant": 60
+  },
+  "tuning_rule": [
+    "development split only",
+    "reject any filter or tenant-isolation error",
+    "maximize development MRR",
+    "then maximize development Recall@3",
+    "then choose lower candidate depth",
+    "then choose rank constant nearest 60",
+    "then choose weights nearest 1.0"
+  ]
+}

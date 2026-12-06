@@ -1,0 +1,112 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evidenceos"
+version = "0.1.0"
+description = "Evidence-first technical document intelligence"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "alembic==1.16.5",
+  "boto3==1.40.21",
+  "certifi==2026.10.18",
+  "celery[redis]==5.5.3",
+  "fastapi==0.116.1",
+  "email-validator==2.2.0",
+  "httpx==0.28.1",
+  "pgvector==0.4.1",
+  "psycopg[binary]==3.2.10",
+  "pydantic-settings==2.10.1",
+  "pwdlib[argon2]==0.3.0",
+  "pyjwt==2.14.0",
+  "python-multipart==0.0.20",
+  "redis==5.2.1",
+  "sqlalchemy==2.0.43",
+  "uvicorn[standard]==0.35.0",
+  "pdfplumber==0.11.7",
+  "pypdfium2==4.30.0",
+  "python-docx==1.2.0",
+  "pillow==13.0.0",
+  "sentence-transformers==6.0.1",
+  "numpy==2.5.2",
+  "torch==2.13.0",
+  "openai==3.14.0",
+  "prometheus-client>=0.26.0",
+  "opentelemetry-sdk>=1.46.1",
+  "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+]
+
+[dependency-groups]
+dev = [
+  "mypy==1.17.1",
+  "PyYAML==6.0.2",
+  "ruff==0.12.11",
+]
+test = [
+  "pypdf==6.0.0",
+  "pytest==8.4.1",
+  "pytest-asyncio==1.1.0",
+  "pytest-cov==6.2.1",
+  "reportlab==4.4.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evidenceos"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra"
+testpaths = ["tests"]
+markers = [
+  "integration: requires the local Docker Compose dependencies",
+  "live_provider: sends only synthetic P08 evidence to the configured OpenAI provider",
+]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["migrations/versions", ".venv", ".uv-cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "scripts"]
+exclude = ["migrations"]
+warn_unreachable = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["celery.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2.*", "reportlab.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*"]
+follow_imports = "skip"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

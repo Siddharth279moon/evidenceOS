@@ -1,0 +1,41 @@
+# Add only for the local synthetic recording. The normal API remains unchanged.
+services:
+  api-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - uvicorn
+      - p13_fixture_api:app
+      - --app-dir
+      - /app/demo
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    volumes:
+      - ./tests/p13_fixture_api.py:/app/demo/p13_fixture_api.py:ro
+    environment:
+      EVIDENCEOS_ENVIRONMENT: development
+      EVIDENCEOS_POSTGRES_DSN: postgresql://${POSTGRES_USER:-evidenceos}:${POSTGRES_PASSWORD:-evidenceos_dev_only}@postgres:5432/${POSTGRES_DB:-evidenceos}
+      EVIDENCEOS_REDIS_URL: redis://redis:6379/0
+      EVIDENCEOS_MINIO_HEALTH_URL: http://minio:9000/minio/health/ready
+      EVIDENCEOS_OBJECT_STORAGE_ENDPOINT_URL: http://minio:9000
+      EVIDENCEOS_OBJECT_STORAGE_REGION: us-east-1
+      EVIDENCEOS_OBJECT_STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER:-evidenceos_dev_only}
+      EVIDENCEOS_OBJECT_STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-evidenceos_minio_dev_only}
+      EVIDENCEOS_OBJECT_STORAGE_BUCKET: evidenceos-originals
+      EVIDENCEOS_AUTH_SIGNING_SECRET: ${EVIDENCEOS_AUTH_SIGNING_SECRET:-evidenceos-development-signing-secret-change-me-only}
+      EVIDENCEOS_REGISTRATION_ENABLED: "true"
+      EVIDENCEOS_RERANKER_URL: http://reranker:8081
+      EVIDENCEOS_OTLP_HTTP_ENDPOINT: http://otel-collector:4318
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks: [evidenceos_internal]

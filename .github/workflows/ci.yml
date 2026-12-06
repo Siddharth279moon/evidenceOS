@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned uv
+        run: python -m pip install --disable-pip-version-check uv==0.8.22
+
+      - name: Install locked dependencies
+        run: uv sync --all-groups --frozen
+
+      - name: Verify formatting
+        run: uv run ruff format --check .
+
+      - name: Lint
+        run: python scripts/tasks.py lint
+
+      - name: Type check
+        run: python scripts/tasks.py typecheck
+
+      - name: Unit tests
+        run: python scripts/tasks.py test
+
+      - name: Start integration dependencies
+        run: docker compose up --detach --wait postgres redis minio
+
+      - name: PostgreSQL migration, authentication, and tenant-isolation tests
+        run: python scripts/tasks.py test-integration
+
+      - name: P10 measured offline regression gate
+        run: uv run python scripts/p10_evaluate.py --split ci --gate
+
+      - name: Secret-pattern scan
+        run: uv run python scripts/scan_secrets.py .
+
+      - name: Publication candidate audit
+        run: uv run python scripts/p15_publication_audit.py
+
+      - name: Documentation links and evidence figures
+        run: uv run python scripts/p15_check_docs.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.18.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm audit --audit-level=critical
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      - run: npm run lint
+        working-directory: frontend
+      - run: npm run test
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: python infra/aws/staging.py --output /tmp/staging.json
+      - run: cmp infra/aws/staging.generated.json /tmp/staging.json
+      - run: python -m pip install --disable-pip-version-check cfn-lint==1.60.1 PyYAML==6.0.2
+      - run: cfn-lint --regions eu-central-1 --template infra/aws/staging.generated.json
+      - run: python scripts/p14_validate_workflows.py

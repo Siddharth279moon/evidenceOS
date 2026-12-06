@@ -1,0 +1,93 @@
+manifest_version: 1.0.0
+manifest_date: 2026-08-31
+checksum_algorithm: SHA-256
+scope: EvidenceOS development fixtures selected during P00
+date_semantics: For synthetic sources, download_date records the local creation date.
+clean_room_declaration: >-
+  Every listed artifact was written from a blank page for EvidenceOS and contains
+  fictional requirements, names, and values. No employer, client, or private source
+  was consulted or transformed.
+documents:
+  - source_id: eos-synth-control-spec-v1
+    title: Synthetic control system specification, revision 1
+    provenance: synthetic
+    source_url: generated://evidenceos/synthetic-control-system-spec-v1
+    local_path: data/source-documents/synthetic-control-system-spec-v1.md
+    source_format: text/markdown
+    intended_ingestion_format: application/pdf
+    download_date: 2026-08-31
+    checksum:
+      algorithm: SHA-256
+      value: b27ec2aadf38a400149f804c6862dc58529bc10da295bfce452363968ee8a503
+    document_role: project_specification
+    usage_terms:
+      license: CC0-1.0
+      license_url: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+      permission_basis: >-
+        Original synthetic content created for this repository and offered under
+        CC0-1.0; it contains no third-party content.
+      terms_checked_on: 2026-08-31
+      attribution_required: false
+    redistribution_permitted: true
+    only_download_script_may_be_distributed: false
+    distribution_mode: repository_source_file
+    availability: available
+    notes: >-
+      The Markdown file is canonical source material. Conversion to an ingestible PDF
+      is outside P00; every derived file must receive a separate manifest checksum.
+
+  - source_id: eos-synth-control-spec-v2
+    title: Synthetic control system specification, revision 2
+    provenance: synthetic
+    source_url: generated://evidenceos/synthetic-control-system-spec-v2
+    local_path: data/source-documents/synthetic-control-system-spec-v2.md
+    source_format: text/markdown
+    intended_ingestion_format: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    download_date: 2026-08-31
+    checksum:
+      algorithm: SHA-256
+      value: 7ce85f1732dfc815acd47802635e9711dc27ad64823fbe4c05cb09a373af2319
+    document_role: project_specification_revision
+    usage_terms:
+      license: CC0-1.0
+      license_url: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+      permission_basis: >-
+        Original synthetic content created for this repository and offered under
+        CC0-1.0; it contains no third-party content.
+      terms_checked_on: 2026-08-31
+      attribution_required: false
+    redistribution_permitted: true
+    only_download_script_may_be_distributed: false
+    distribution_mode: repository_source_file
+    availability: available
+    notes: >-
+      The Markdown file is canonical source material. Conversion to an ingestible
+      DOCX is outside P00; every derived file must receive a separate manifest checksum.
+
+  - source_id: eos-synth-interface-standard
+    title: Synthetic controller interface standard
+    provenance: synthetic
+    source_url: generated://evidenceos/synthetic-interface-standard
+    local_path: data/source-documents/synthetic-interface-standard.md
+    source_format: text/markdown
+    intended_ingestion_format: application/pdf
+    download_date: 2026-08-31
+    checksum:
+      algorithm: SHA-256
+      value: a4da9f33a830b6b43eb30dcc199996af83cb9d6a7341492153d5b5a8255dc985
+    document_role: reference_standard
+    usage_terms:
+      license: CC0-1.0
+      license_url: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+      permission_basis: >-
+        Original synthetic content created for this repository and offered under
+        CC0-1.0; it contains no third-party content.
+      terms_checked_on: 2026-08-31
+      attribution_required: false
+    redistribution_permitted: true
+    only_download_script_may_be_distributed: false
+    distribution_mode: repository_source_file
+    availability: available
+    notes: >-
+      The Markdown file is canonical source material. Conversion to an ingestible PDF
+      is outside P00; every derived file must receive a separate manifest checksum.

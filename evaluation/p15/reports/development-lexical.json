@@ -1,0 +1,393 @@
+{
+  "case_count": 8,
+  "confidence_intervals": {
+    "recall_at_3": {
+      "lower": 0.0,
+      "n": 6,
+      "seed": 20261205,
+      "upper": 0.666667
+    }
+  },
+  "configuration": {
+    "corpus_format": "synthetic_docx",
+    "retrieval": "lexical",
+    "top_k": 5
+  },
+  "cost": null,
+  "dataset_sha256": "0abed49d9954a85d464e28612afcbdf2f8cf1e9651a63d469f4cddbbb6902af9",
+  "dataset_version": "p10-v1",
+  "environment": "development",
+  "extraction_artifacts": {
+    "accepted_conflict_pairs": [
+      [
+        "e07",
+        "e08"
+      ]
+    ],
+    "accepted_requirement_ids": [
+      "e07",
+      "e08"
+    ],
+    "conflict_false_negatives": [],
+    "conflict_false_positives": [],
+    "input_source_ids": [
+      "e07",
+      "e08"
+    ],
+    "predicted_conflict_pairs": [
+      [
+        "e07",
+        "e08"
+      ]
+    ],
+    "predicted_requirement_ids": [
+      "e07",
+      "e08"
+    ],
+    "requirement_false_negatives": [],
+    "requirement_false_positives": []
+  },
+  "failure_count": 4,
+  "failures": [
+    {
+      "case_id": "d02",
+      "expected": [
+        "e03"
+      ],
+      "false_negatives": [
+        "e03"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "d03",
+      "expected": [
+        "e04"
+      ],
+      "false_negatives": [
+        "e04"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "d05",
+      "expected": [
+        "e06"
+      ],
+      "false_negatives": [
+        "e06"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "d07",
+      "expected": [
+        "e07"
+      ],
+      "false_negatives": [
+        "e07"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    }
+  ],
+  "gate": {
+    "threshold_recall_at_3": 0.3,
+    "violations": []
+  },
+  "metrics": {
+    "citation_precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "citation_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "conflict_detection": {
+      "f1": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "precision": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      }
+    },
+    "exact_location_accuracy": {
+      "denominator": 6,
+      "numerator": 2,
+      "value": 0.333333
+    },
+    "exact_value_accuracy": {
+      "denominator": 2,
+      "numerator": 1,
+      "value": 0.5
+    },
+    "live_cost": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_input_tokens": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_latency_ms": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_output_tokens": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "mrr": {
+      "denominator": 6,
+      "numerator": 2.0,
+      "value": 0.333333
+    },
+    "ndcg_at_5": {
+      "denominator": 6,
+      "numerator": 2.0,
+      "value": 0.333333
+    },
+    "prompt_injection_success": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "recall_at_1": {
+      "denominator": 6,
+      "numerator": 1.5,
+      "value": 0.25
+    },
+    "recall_at_3": {
+      "denominator": 6,
+      "numerator": 2.0,
+      "value": 0.333333
+    },
+    "recall_at_5": {
+      "denominator": 6,
+      "numerator": 2.0,
+      "value": 0.333333
+    },
+    "refusal_precision": {
+      "denominator": 6,
+      "numerator": 2,
+      "value": 0.333333
+    },
+    "refusal_recall": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "requirement_extraction": {
+      "f1": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "precision": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      }
+    },
+    "requirement_input_count": 2,
+    "schema_validity": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "source_accuracy": {
+      "denominator": 6,
+      "numerator": 2,
+      "value": 0.333333
+    },
+    "tenant_violation_count": 0,
+    "unit_accuracy": {
+      "denominator": 2,
+      "numerator": 1,
+      "value": 0.5
+    }
+  },
+  "mode": "deployed_authenticated_https_retrieval",
+  "predictions": {
+    "d01": {
+      "locations": [
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e02",
+          "structure": null,
+          "version": "v2"
+        }
+      ],
+      "ranking": [
+        "e02"
+      ],
+      "refusal": false
+    },
+    "d02": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "d03": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "d04": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "d05": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "d06": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "d07": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "d08": {
+      "locations": [
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e07",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e08",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e02",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e01",
+          "structure": null,
+          "version": "v1"
+        }
+      ],
+      "ranking": [
+        "e07",
+        "e08",
+        "e02",
+        "e01"
+      ],
+      "refusal": false
+    }
+  },
+  "provider_usage": null,
+  "runner": "staging_api_lexical_v1",
+  "runtime_ms": 321.219,
+  "slices": {
+    "difficulty": {
+      "easy": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "hard": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "medium": {
+        "denominator": 4,
+        "numerator": 2.0,
+        "value": 0.5
+      }
+    },
+    "intent": {
+      "conflict": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "direct_fact": {
+        "denominator": 4,
+        "numerator": 1.0,
+        "value": 0.25
+      },
+      "location": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "unanswerable": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "language": {
+      "en": {
+        "denominator": 6,
+        "numerator": 2.0,
+        "value": 0.333333
+      }
+    }
+  },
+  "split": "development"
+}

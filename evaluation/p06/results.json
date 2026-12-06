@@ -1,0 +1,67 @@
+{
+  "chunking_ablation": {
+    "fixed_token_recall_at_5": 0.32,
+    "result": "comparison is limited because the synthetic sources are already atomic evidence passages",
+    "structure_aware_recall_at_5": 0.32
+  },
+  "dataset": {
+    "predeclared_labels": true,
+    "split": "development",
+    "synthetic": true
+  },
+  "exact_dense": {
+    "answerable_query_count": 25,
+    "latency_ms_p50": 2.295158499975969,
+    "latency_ms_p95": 2.526507999959904,
+    "mean_returned_hit_count": 5,
+    "mrr": 1.0,
+    "query_count": 28,
+    "query_embedding_latency_ms_p50": 22.194362499988074,
+    "query_embedding_latency_ms_p95": 26.11920899994402,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "source_accuracy": 1.0,
+    "structural_location_accuracy": 1.0,
+    "unanswerable_nonempty_rate": 1.0,
+    "unanswerable_query_count": 3,
+    "zero_result_rate": 0.0
+  },
+  "indexing": {
+    "chunk_count": 28,
+    "duration_seconds": 0.43640531300002294,
+    "embedding_throughput_chunks_per_second": 64.16053876044018,
+    "token_max": 17,
+    "token_median": 11.0,
+    "token_min": 9,
+    "token_p95": 17.0
+  },
+  "lexical": {
+    "answerable_query_count": 25,
+    "implementation": "PostgreSQL websearch_to_tsquery + ts_rank_cd normalization 32",
+    "latency_ms_p50": 0.5393650000087291,
+    "latency_ms_p95": 1.1751350000395178,
+    "mean_returned_hit_count": 0.2857142857142857,
+    "mrr": 0.32,
+    "query_count": 28,
+    "recall_at_1": 0.32,
+    "recall_at_3": 0.32,
+    "recall_at_5": 0.32,
+    "source_accuracy": 0.32,
+    "structural_location_accuracy": 0.32,
+    "unanswerable_nonempty_rate": 0.0,
+    "unanswerable_query_count": 3,
+    "zero_result_rate": 0.7142857142857143
+  },
+  "model": {
+    "dimension": 768,
+    "document_prefix": null,
+    "maximum_tokens": 512,
+    "model_id": "BAAI/bge-base-en-v1.5",
+    "normalized": true,
+    "pooling": "CLS (model-configured)",
+    "provider": "sentence-transformers",
+    "query_instruction": "Represent this sentence for searching relevant passages: ",
+    "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+  }
+}

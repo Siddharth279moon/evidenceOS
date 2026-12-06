@@ -1,0 +1,24 @@
+groups:
+  - name: evidenceos-local
+    rules:
+      - alert: EvidenceOSApiSustainedErrors
+        expr: sum(rate(evidenceos_http_requests_total{job="evidenceos-api",status=~"5.."}[5m])) / clamp_min(sum(rate(evidenceos_http_requests_total{job="evidenceos-api"}[5m])), 0.001) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Sustained API 5xx errors; inspect request traces and dependencies.
+      - alert: EvidenceOSStaleIngestionQueue
+        expr: evidenceos_queue_oldest_age_seconds{queue="ingestion"} > 300 and evidenceos_queue_depth{queue="ingestion"} > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Ingestion outbox has stale pending work; inspect dispatcher and Redis.
+      - alert: EvidenceOSRepeatedWorkerFailures
+        expr: increase(evidenceos_worker_events_total{event=~"failure|timeout"}[10m]) >= 3
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Repeated terminal worker failures; inspect bounded error categories.

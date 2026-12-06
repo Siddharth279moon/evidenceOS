@@ -1,0 +1,17 @@
+{
+  "native-text-table.pdf": {
+    "pages": 1,
+    "contains": "42 bar",
+    "tables_min": 1
+  },
+  "scanned.pdf": {
+    "pages": 1,
+    "ocr_pages": 1,
+    "contains": "PRESSURE"
+  },
+  "lists-and-table.docx": {
+    "tables": 1,
+    "list_items": 2,
+    "contains": "provenance"
+  }
+}

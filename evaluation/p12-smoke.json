@@ -1,0 +1,49 @@
+{
+  "status": "local_synthetic_measurement",
+  "recorded_at": "2026-12-05T13:38:56.262265+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 20,
+    "python": "3.13.7",
+    "api": "http://127.0.0.1:8000"
+  },
+  "configuration": {
+    "query": "authenticated lexical, top_k=3",
+    "provider": "none",
+    "warmup": 0,
+    "uploads": 1,
+    "samples_per_level": 4,
+    "max_concurrency": 1,
+    "deadline_seconds": 120
+  },
+  "ingestion": {
+    "completed": 1,
+    "elapsed_seconds": 2.198,
+    "throughput_per_second": 0.455,
+    "maximum_scraped_queue_depth": 0.0
+  },
+  "database": {
+    "before": {
+      "project_chunks": 0,
+      "project_vector_bytes": 0,
+      "global_chunks_relation_bytes": 278528
+    },
+    "after": {
+      "project_chunks": 13,
+      "project_vector_bytes": 39988,
+      "global_chunks_relation_bytes": 376832
+    }
+  },
+  "queries": [
+    {
+      "concurrency": 1,
+      "samples": 4,
+      "p50_seconds": 0.0355,
+      "p95_seconds": 0.0505,
+      "throughput_per_second": 3.215,
+      "error_count": 0,
+      "timeout_count": 0
+    }
+  ],
+  "elapsed_total_seconds": 15.671
+}

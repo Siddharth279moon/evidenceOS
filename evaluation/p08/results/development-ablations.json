@@ -1,0 +1,39 @@
+{
+  "dataset_schema": "p08-eval-v1",
+  "dataset_sha256": "f984db58ee4cb72a30099efd8feb348389927462935fc4a7a680829af4ed3207",
+  "frozen": {
+    "answer_schema_version": "p08-answer-schema-v1",
+    "model_snapshot": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "p08-grounding-v1",
+    "sufficiency_policy": "p08-sufficiency-v1-frozen",
+    "validator_version": "p08-validator-v1"
+  },
+  "note": "Deterministic safety-layer ablation; token cost and provider latency are not measured without a live credential.",
+  "rows": [
+    {
+      "answer_coverage": 0.928571,
+      "configuration": "model_output_without_sufficiency",
+      "provider_calls_per_question": 1.0,
+      "refusal_precision": 0.0,
+      "refusal_recall": 0.0,
+      "unsupported_claim_rate": 0.230769
+    },
+    {
+      "answer_coverage": 0.714286,
+      "configuration": "with_sufficiency_enforcement",
+      "provider_calls_per_question": 0.714286,
+      "refusal_precision": 1.0,
+      "refusal_recall": 1.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "answer_coverage": 0.714286,
+      "configuration": "final_with_citation_claim_validation",
+      "provider_calls_per_question": 0.714286,
+      "refusal_precision": 1.0,
+      "refusal_recall": 1.0,
+      "unsupported_claim_rate": 0.0
+    }
+  ],
+  "split": "development"
+}

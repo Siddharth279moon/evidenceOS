@@ -1,0 +1,40 @@
+{
+  "ef_search": 100,
+  "exact_ids": [
+    42,
+    1293,
+    702,
+    445,
+    703,
+    299,
+    730,
+    1274,
+    129,
+    11
+  ],
+  "exact_latency_ms": 7.5569240000277205,
+  "hnsw_ids": [
+    42,
+    1293,
+    702,
+    445,
+    703,
+    299,
+    730,
+    1274,
+    129,
+    11
+  ],
+  "hnsw_latency_ms": 2.6820119999229064,
+  "hnsw_recall_at_10_vs_exact": 1.0,
+  "index_size_bytes": 12410880,
+  "iterative_scan": "strict_order",
+  "pgvector_version": "0.8.6",
+  "plan": "Limit  (cost=30.04..70.91 rows=10 width=12)\n  ->  Index Scan using p06_vector_benchmark_b30275bb7a404df39d68dd636a32e7d9_hnsw on p06_vector_benchmark_b30275bb7a404df39d68dd636a32e7d9  (cost=30.04..6159.75 rows=1500 width=12)\n        Order By: (embedding <=> '<query-vector>'::vector)\n        Filter: (tenant_id = 1)",
+  "plan_uses_hnsw": true,
+  "relation_size_bytes": 25100288,
+  "rows": 3000,
+  "tenant_predicate_in_sql": true,
+  "tenant_rows": 1500,
+  "top_k": 10
+}

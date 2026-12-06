@@ -1,0 +1,41 @@
+{
+  "suite": "p05-golden-extraction",
+  "passed": 3,
+  "total": 3,
+  "pass_rate": 1.0,
+  "cases": [
+    {
+      "fixture": "native-text-table.pdf",
+      "passed": true,
+      "measurements": {
+        "pages": 1,
+        "ocr_pages": 0,
+        "tables": 1,
+        "list_items": 0,
+        "contains": true
+      }
+    },
+    {
+      "fixture": "scanned.pdf",
+      "passed": true,
+      "measurements": {
+        "pages": 1,
+        "ocr_pages": 1,
+        "tables": 0,
+        "list_items": 0,
+        "contains": true
+      }
+    },
+    {
+      "fixture": "lists-and-table.docx",
+      "passed": true,
+      "measurements": {
+        "pages": 0,
+        "ocr_pages": 0,
+        "tables": 1,
+        "list_items": 2,
+        "contains": true
+      }
+    }
+  ]
+}

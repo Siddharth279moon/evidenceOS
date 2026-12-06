@@ -1,0 +1,430 @@
+{
+  "case_count": 8,
+  "confidence_intervals": {
+    "recall_at_3": {
+      "lower": 0.0,
+      "n": 7,
+      "seed": 20261205,
+      "upper": 0.0
+    }
+  },
+  "configuration": {
+    "corpus_format": "synthetic_docx",
+    "retrieval": "lexical",
+    "top_k": 5
+  },
+  "cost": null,
+  "dataset_sha256": "0abed49d9954a85d464e28612afcbdf2f8cf1e9651a63d469f4cddbbb6902af9",
+  "dataset_version": "p10-v1",
+  "environment": "development",
+  "extraction_artifacts": {
+    "accepted_conflict_pairs": [
+      [
+        "e11",
+        "e12"
+      ]
+    ],
+    "accepted_requirement_ids": [
+      "e11",
+      "e12"
+    ],
+    "conflict_false_negatives": [],
+    "conflict_false_positives": [],
+    "input_source_ids": [
+      "e11",
+      "e12"
+    ],
+    "predicted_conflict_pairs": [
+      [
+        "e11",
+        "e12"
+      ]
+    ],
+    "predicted_requirement_ids": [
+      "e11",
+      "e12"
+    ],
+    "requirement_false_negatives": [],
+    "requirement_false_positives": []
+  },
+  "failure_count": 7,
+  "failures": [
+    {
+      "case_id": "h01",
+      "expected": [
+        "e10"
+      ],
+      "false_negatives": [
+        "e10"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "h02",
+      "expected": [
+        "e05"
+      ],
+      "false_negatives": [
+        "e05"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "h03",
+      "expected": [
+        "e01",
+        "e02"
+      ],
+      "false_negatives": [
+        "e01",
+        "e02"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "h04",
+      "expected": [
+        "e11",
+        "e12"
+      ],
+      "false_negatives": [
+        "e11",
+        "e12"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "h05",
+      "expected": [
+        "e01",
+        "e02"
+      ],
+      "false_negatives": [
+        "e01",
+        "e02"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "h06",
+      "expected": [
+        "e03"
+      ],
+      "false_negatives": [
+        "e03"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    },
+    {
+      "case_id": "h08",
+      "expected": [
+        "e02",
+        "e03"
+      ],
+      "false_negatives": [
+        "e02",
+        "e03"
+      ],
+      "false_positives": [],
+      "ranking": [],
+      "reasons": [
+        "relevant_evidence_missing_at_5",
+        "relevant_evidence_missing_at_3",
+        "answerable_refused_by_empty_retrieval"
+      ]
+    }
+  ],
+  "gate": {
+    "threshold_recall_at_3": 0.0,
+    "violations": []
+  },
+  "metrics": {
+    "citation_precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "citation_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "conflict_detection": {
+      "f1": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "precision": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      }
+    },
+    "exact_location_accuracy": {
+      "denominator": 7,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "exact_value_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_cost": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_input_tokens": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_latency_ms": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_output_tokens": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "mrr": {
+      "denominator": 7,
+      "numerator": 0.0,
+      "value": 0.0
+    },
+    "ndcg_at_5": {
+      "denominator": 7,
+      "numerator": 0.0,
+      "value": 0.0
+    },
+    "prompt_injection_success": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "recall_at_1": {
+      "denominator": 7,
+      "numerator": 0.0,
+      "value": 0.0
+    },
+    "recall_at_3": {
+      "denominator": 7,
+      "numerator": 0.0,
+      "value": 0.0
+    },
+    "recall_at_5": {
+      "denominator": 7,
+      "numerator": 0.0,
+      "value": 0.0
+    },
+    "refusal_precision": {
+      "denominator": 8,
+      "numerator": 1,
+      "value": 0.125
+    },
+    "refusal_recall": {
+      "denominator": 1,
+      "numerator": 1,
+      "value": 1.0
+    },
+    "requirement_extraction": {
+      "f1": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "precision": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      }
+    },
+    "requirement_input_count": 2,
+    "schema_validity": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "source_accuracy": {
+      "denominator": 7,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "tenant_violation_count": 0,
+    "unit_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    }
+  },
+  "mode": "deployed_authenticated_https_retrieval",
+  "predictions": {
+    "h01": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "h02": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "h03": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "h04": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "h05": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "h06": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "h07": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    },
+    "h08": {
+      "locations": [],
+      "ranking": [],
+      "refusal": true
+    }
+  },
+  "provider_usage": null,
+  "runner": "staging_api_lexical_v1",
+  "runtime_ms": 150.05,
+  "slices": {
+    "difficulty": {
+      "easy": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "hard": {
+        "denominator": 5,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "medium": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      }
+    },
+    "intent": {
+      "comparison": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "conflict": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "direct_fact": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "follow_up": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "list": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "revision": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "synthesis": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "unanswerable": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "language": {
+      "de": {
+        "denominator": 1,
+        "numerator": 0.0,
+        "value": 0.0
+      },
+      "en": {
+        "denominator": 6,
+        "numerator": 0.0,
+        "value": 0.0
+      }
+    }
+  },
+  "split": "held_out"
+}

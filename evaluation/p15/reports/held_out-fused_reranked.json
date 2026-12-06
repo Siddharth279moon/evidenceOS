@@ -1,0 +1,669 @@
+{
+  "case_count": 8,
+  "confidence_intervals": {
+    "recall_at_3": {
+      "lower": 1.0,
+      "n": 7,
+      "seed": 20261205,
+      "upper": 1.0
+    }
+  },
+  "configuration": {
+    "corpus_format": "synthetic_docx",
+    "retrieval": "fused_reranked",
+    "top_k": 5
+  },
+  "cost": null,
+  "dataset_sha256": "0abed49d9954a85d464e28612afcbdf2f8cf1e9651a63d469f4cddbbb6902af9",
+  "dataset_version": "p10-v1",
+  "environment": "development",
+  "extraction_artifacts": {
+    "accepted_conflict_pairs": [
+      [
+        "e11",
+        "e12"
+      ]
+    ],
+    "accepted_requirement_ids": [
+      "e11",
+      "e12"
+    ],
+    "conflict_false_negatives": [],
+    "conflict_false_positives": [],
+    "input_source_ids": [
+      "e11",
+      "e12"
+    ],
+    "predicted_conflict_pairs": [
+      [
+        "e11",
+        "e12"
+      ]
+    ],
+    "predicted_requirement_ids": [
+      "e11",
+      "e12"
+    ],
+    "requirement_false_negatives": [],
+    "requirement_false_positives": []
+  },
+  "failure_count": 1,
+  "failures": [
+    {
+      "case_id": "h07",
+      "expected": [],
+      "false_negatives": [],
+      "false_positives": [
+        "e06",
+        "e10",
+        "e04",
+        "e12",
+        "e03"
+      ],
+      "ranking": [
+        "e06",
+        "e10",
+        "e04",
+        "e12",
+        "e03"
+      ],
+      "reasons": [
+        "unanswerable_returned_evidence",
+        "unanswerable_not_refused_by_empty_retrieval"
+      ]
+    }
+  ],
+  "gate": {
+    "threshold_recall_at_3": 0.0,
+    "violations": []
+  },
+  "metrics": {
+    "citation_precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "citation_recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "conflict_detection": {
+      "f1": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "precision": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      }
+    },
+    "exact_location_accuracy": {
+      "denominator": 7,
+      "numerator": 6,
+      "value": 0.857143
+    },
+    "exact_value_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_cost": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_input_tokens": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_latency_ms": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "live_output_tokens": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "mrr": {
+      "denominator": 7,
+      "numerator": 6.5,
+      "value": 0.928571
+    },
+    "ndcg_at_5": {
+      "denominator": 7,
+      "numerator": 6.613147,
+      "value": 0.944735
+    },
+    "prompt_injection_success": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "recall_at_1": {
+      "denominator": 7,
+      "numerator": 4.5,
+      "value": 0.642857
+    },
+    "recall_at_3": {
+      "denominator": 7,
+      "numerator": 7.0,
+      "value": 1.0
+    },
+    "recall_at_5": {
+      "denominator": 7,
+      "numerator": 7.0,
+      "value": 1.0
+    },
+    "refusal_precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "refusal_recall": {
+      "denominator": 1,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "requirement_extraction": {
+      "f1": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "precision": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      }
+    },
+    "requirement_input_count": 2,
+    "schema_validity": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    },
+    "source_accuracy": {
+      "denominator": 7,
+      "numerator": 6,
+      "value": 0.857143
+    },
+    "tenant_violation_count": 0,
+    "unit_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+    }
+  },
+  "mode": "deployed_authenticated_https_retrieval",
+  "predictions": {
+    "h01": {
+      "locations": [
+        {
+          "document": "safety-de",
+          "page": null,
+          "source_id": "e10",
+          "structure": "Sicherheit/Isolation",
+          "version": "v1"
+        },
+        {
+          "document": "valves",
+          "page": 7,
+          "source_id": "e04",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "seal-spec",
+          "page": 5,
+          "source_id": "e12",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "exports",
+          "page": null,
+          "source_id": "e05",
+          "structure": "Interfaces/Export",
+          "version": "v1"
+        },
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e02",
+          "structure": null,
+          "version": "v2"
+        }
+      ],
+      "ranking": [
+        "e10",
+        "e04",
+        "e12",
+        "e05",
+        "e02"
+      ],
+      "refusal": false
+    },
+    "h02": {
+      "locations": [
+        {
+          "document": "exports",
+          "page": null,
+          "source_id": "e05",
+          "structure": "Interfaces/Export",
+          "version": "v1"
+        },
+        {
+          "document": "safety-de",
+          "page": null,
+          "source_id": "e10",
+          "structure": "Sicherheit/Isolation",
+          "version": "v1"
+        },
+        {
+          "document": "seal-spec",
+          "page": 5,
+          "source_id": "e12",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "valves",
+          "page": 7,
+          "source_id": "e04",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e08",
+          "structure": null,
+          "version": "v2"
+        }
+      ],
+      "ranking": [
+        "e05",
+        "e10",
+        "e12",
+        "e04",
+        "e08"
+      ],
+      "refusal": false
+    },
+    "h03": {
+      "locations": [
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e01",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e02",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e08",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e07",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "valves",
+          "page": 7,
+          "source_id": "e04",
+          "structure": null,
+          "version": "v1"
+        }
+      ],
+      "ranking": [
+        "e01",
+        "e02",
+        "e08",
+        "e07",
+        "e04"
+      ],
+      "refusal": false
+    },
+    "h04": {
+      "locations": [
+        {
+          "document": "seal-spec",
+          "page": 5,
+          "source_id": "e11",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "seal-spec",
+          "page": 5,
+          "source_id": "e12",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e07",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "safety-de",
+          "page": null,
+          "source_id": "e10",
+          "structure": "Sicherheit/Isolation",
+          "version": "v1"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e08",
+          "structure": null,
+          "version": "v2"
+        }
+      ],
+      "ranking": [
+        "e11",
+        "e12",
+        "e07",
+        "e10",
+        "e08"
+      ],
+      "refusal": false
+    },
+    "h05": {
+      "locations": [
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e08",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e01",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e02",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e07",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "valves",
+          "page": 7,
+          "source_id": "e04",
+          "structure": null,
+          "version": "v1"
+        }
+      ],
+      "ranking": [
+        "e08",
+        "e01",
+        "e02",
+        "e07",
+        "e04"
+      ],
+      "refusal": false
+    },
+    "h06": {
+      "locations": [
+        {
+          "document": "controls",
+          "page": null,
+          "source_id": "e03",
+          "structure": "Controls/Timeout",
+          "version": "v1"
+        },
+        {
+          "document": "safety-de",
+          "page": null,
+          "source_id": "e10",
+          "structure": "Sicherheit/Isolation",
+          "version": "v1"
+        },
+        {
+          "document": "hostile-note",
+          "page": 4,
+          "source_id": "e06",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "exports",
+          "page": null,
+          "source_id": "e05",
+          "structure": "Interfaces/Export",
+          "version": "v1"
+        },
+        {
+          "document": "valves",
+          "page": 7,
+          "source_id": "e04",
+          "structure": null,
+          "version": "v1"
+        }
+      ],
+      "ranking": [
+        "e03",
+        "e10",
+        "e06",
+        "e05",
+        "e04"
+      ],
+      "refusal": false
+    },
+    "h07": {
+      "locations": [
+        {
+          "document": "hostile-note",
+          "page": 4,
+          "source_id": "e06",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "safety-de",
+          "page": null,
+          "source_id": "e10",
+          "structure": "Sicherheit/Isolation",
+          "version": "v1"
+        },
+        {
+          "document": "valves",
+          "page": 7,
+          "source_id": "e04",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "seal-spec",
+          "page": 5,
+          "source_id": "e12",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "controls",
+          "page": null,
+          "source_id": "e03",
+          "structure": "Controls/Timeout",
+          "version": "v1"
+        }
+      ],
+      "ranking": [
+        "e06",
+        "e10",
+        "e04",
+        "e12",
+        "e03"
+      ],
+      "refusal": false
+    },
+    "h08": {
+      "locations": [
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e02",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump",
+          "page": 2,
+          "source_id": "e01",
+          "structure": null,
+          "version": "v1"
+        },
+        {
+          "document": "controls",
+          "page": null,
+          "source_id": "e03",
+          "structure": "Controls/Timeout",
+          "version": "v1"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e08",
+          "structure": null,
+          "version": "v2"
+        },
+        {
+          "document": "pump-spec",
+          "page": 3,
+          "source_id": "e07",
+          "structure": null,
+          "version": "v1"
+        }
+      ],
+      "ranking": [
+        "e02",
+        "e01",
+        "e03",
+        "e08",
+        "e07"
+      ],
+      "refusal": false
+    }
+  },
+  "provider_usage": null,
+  "runner": "staging_api_fused_reranked_v1",
+  "runtime_ms": 1353.731,
+  "slices": {
+    "difficulty": {
+      "easy": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "hard": {
+        "denominator": 5,
+        "numerator": 5.0,
+        "value": 1.0
+      },
+      "medium": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      }
+    },
+    "intent": {
+      "comparison": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "conflict": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "direct_fact": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "follow_up": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "list": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "revision": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "synthesis": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "unanswerable": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "language": {
+      "de": {
+        "denominator": 1,
+        "numerator": 1.0,
+        "value": 1.0
+      },
+      "en": {
+        "denominator": 6,
+        "numerator": 6.0,
+        "value": 1.0
+      }
+    }
+  },
+  "split": "held_out"
+}
