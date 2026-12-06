@@ -5,7 +5,7 @@
 ```text
 React reviewer UI → FastAPI → PostgreSQL + pgvector
                          ↘ Celery / Redis → PDF/DOCX parsing, OCR, indexing
-                         ↘ S3-compatible local MinIO object storage
+                         ↘ S3-compatible local Silo object storage
                          ↘ Prometheus / Grafana observability
 ```
 
@@ -63,3 +63,5 @@ To stop services while preserving local volumes: `docker compose down`. Never pl
 ## License
 
 No code license is specified for this portfolio repository. The three synthetic source documents listed in [the dataset manifest](data/dataset-manifest.yaml) carry a CC0 declaration; that declaration does not apply to the application code.
+
+The local object-store container is [PGSTY Silo](https://github.com/pgsty/silo), an AGPL-3.0-or-later MinIO fork. Its source, license, and third-party notices are maintained by that project. EvidenceOS runs it as a separate S3-compatible service and does not include its code or image in this repository.

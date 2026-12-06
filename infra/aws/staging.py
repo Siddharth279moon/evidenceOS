@@ -793,7 +793,7 @@ def main() -> None:
     # Keep below CloudFormation's 51,200-byte inline TemplateBody limit.
     content = json.dumps(build(), separators=(",", ":"), sort_keys=True) + "\n"
     if args.output:
-        args.output.write_text(content, encoding="utf-8")
+        args.output.write_bytes(content.encode("utf-8"))
     else:
         print(content, end="")
 

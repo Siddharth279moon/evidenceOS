@@ -90,6 +90,6 @@ jobs:
           python-version: "3.12"
       - run: python infra/aws/staging.py --output /tmp/staging.json
       - run: cmp infra/aws/staging.generated.json /tmp/staging.json
-      - run: python -m pip install --disable-pip-version-check cfn-lint==1.60.1 PyYAML==6.0.2
+      - run: python -m pip install --disable-pip-version-check cfn-lint==1.60.1 PyYAML==6.0.4
       - run: cfn-lint --regions eu-central-1 --template infra/aws/staging.generated.json
       - run: python scripts/p14_validate_workflows.py
