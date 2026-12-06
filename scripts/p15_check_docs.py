@@ -14,6 +14,7 @@ DOCUMENTS = (
     ROOT / "docs/p15-publication-audit.md",
     ROOT / "docs/p15-portfolio.md",
     ROOT / "docs/p15-retrieval-comparison.md",
+    ROOT / "docs/p15-release-record.md",
     ROOT / "docs/decisions/ADR-0009-zero-cost-portfolio-release.md",
 )
 LINK = re.compile(r"!?(?:\[[^]]*\])\(([^)]+)\)")
@@ -33,6 +34,7 @@ def main() -> None:
     readme = DOCUMENTS[0].read_text(encoding="utf-8")
     comparison = (ROOT / "docs/p15-retrieval-comparison.md").read_text(encoding="utf-8")
     portfolio = (ROOT / "docs/p15-portfolio.md").read_text(encoding="utf-8")
+    release_record = (ROOT / "docs/p15-release-record.md").read_text(encoding="utf-8")
     reported = {"lexical": "0/7", "dense": "6.5/7", "fused_reranked": "7/7"}
     for mode, figure in reported.items():
         report = json.loads(
@@ -42,7 +44,9 @@ def main() -> None:
         actual = f"{recall['numerator']:g}/{recall['denominator']}"
         if actual != figure:
             failures.append(f"{mode} frozen report differs from {figure}: {actual}")
-        if any(figure not in document for document in (readme, comparison, portfolio)):
+        if any(
+            figure not in document for document in (readme, comparison, portfolio, release_record)
+        ):
             failures.append(f"{mode} result missing from release-facing claims")
         if mode != "lexical" and report["metrics"]["refusal_recall"]["numerator"] != 0:
             failures.append(f"{mode} unanswerable retrieval result changed")
@@ -56,8 +60,9 @@ def main() -> None:
     if original_recall["numerator"] != 0 or original_recall["denominator"] != 7:
         failures.append("original P10 lexical held-out result changed")
     for claim in ("Dense is the answer API default", "13 high"):
-        if claim not in readme:
-            failures.append(f"README is missing claim: {claim}")
+        for name, source in (("README", readme), ("release record", release_record)):
+            if claim not in source:
+                failures.append(f"{name} is missing claim: {claim}")
     if failures:
         raise SystemExit("Documentation check failed:\n" + "\n".join(failures))
     print(f"Documentation links and frozen-report claims verified in {len(DOCUMENTS)} files")

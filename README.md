@@ -23,9 +23,9 @@ npm ci
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173>. For a disposable synthetic journey with ready-to-use identities and documents, follow [the local demo guide](docs/p15-local-demo.md). [Real local UI captures](#local-ui-captures) are below; a video is deferred.
+Open <http://127.0.0.1:5173>. For a disposable synthetic journey with ready-to-use identities and documents, follow [the local demo guide](docs/p15-local-demo.md). [Real local UI captures](#local-ui-captures) are below. This release has no video.
 
-**Verified local evidence.** The frozen P10 lexical held-out Recall@3 is **0/7**. An authenticated local endpoint comparison on the same 16 cases measured lexical **0/7**, dense **6.5/7**, and explicit fused plus reranked **7/7** held-out Recall@3; the last two failed the empty-retrieval refusal check. Dense is the answer API default; fused plus reranked is an explicit mode. See [method, caveats, and reports](docs/p15-retrieval-comparison.md). Backend tests, frontend checks, browser journey, migration checks, and the small evaluation regression gate have been run locally; exact release verification is in [the execution plan](evidenceos_codex_execution_plan.md). A public GitHub Actions run is still required before calling CI operational.
+**Verified evidence.** The frozen P10 lexical held-out Recall@3 is **0/7**. An authenticated local endpoint comparison on the same 16 cases measured lexical **0/7**, dense **6.5/7**, and explicit fused plus reranked **7/7** held-out Recall@3; the last two failed the empty-retrieval refusal check. Dense is the answer API default; fused plus reranked is an explicit mode. See [method, caveats, and reports](docs/p15-retrieval-comparison.md). Backend tests, frontend checks, a local browser journey, migration checks, and the small evaluation regression gate have been run locally. [Public GitHub Actions run 47649757537](https://github.com/Siddharth279moon/evidenceOS/actions/runs/47649757537) passed its backend, frontend, and infrastructure jobs for commit `462b0b6`; the final release commit still needs its own passing run. Exact release evidence is in [the P15 record](docs/p15-release-record.md).
 
 **Security boundary and limits.** Local Compose uses development credentials and loopback ports. The synthetic demo has no paid provider calls. Tenant and role checks and deletion tests exist, but this is **not production validated**. AWS infrastructure and OIDC deployment were designed and locally validated; nothing was deployed to AWS. No live HTTPS, cloud rollback, or live provider behavior was verified. The locally scanned app image still has **13 high** vulnerability findings. Local evaluation is small and synthetic, and its numbers are not general accuracy claims.
 
@@ -56,7 +56,7 @@ For the real local browser journey run `cd frontend; npm run test:e2e`; see [the
 
 - [Project blueprint](evidenceos_project_blueprint.md), [data model](docs/data-model.md), [ADRs](docs/decisions/), [P10 dataset and scoring](evaluation/p10/), [retrieval comparison](docs/p15-retrieval-comparison.md).
 - [Zero-cost release decision](docs/decisions/ADR-0009-zero-cost-portfolio-release.md), [publication audit](docs/p15-publication-audit.md), and [AWS design, inactive](docs/p14-staging-operations.md).
-- [Local demo, recording script, and capture checklist](docs/p15-local-demo.md) and [truthful portfolio language](docs/p15-portfolio.md).
+- [Local demo and real screenshot guide](docs/p15-local-demo.md) and [truthful portfolio language](docs/p15-portfolio.md).
 
 To stop services while preserving local volumes: `docker compose down`. Never place real confidential engineering files in the synthetic demo.
 

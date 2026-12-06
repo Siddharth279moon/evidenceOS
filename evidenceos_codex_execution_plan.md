@@ -106,7 +106,7 @@ Use only `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, or `COMPLETE`.
 | P14 | CI and locally validated AWS design; no deployment | COMPLETE (local scope) | P13 |
 | P15 | Zero-cost local portfolio release and synthetic demo | IN PROGRESS | P14 local scope |
 
-**2026-12-06 scope decision:** [ADR-0009](docs/decisions/ADR-0009-zero-cost-portfolio-release.md) supersedes the live AWS/provider portions of P14 and staging-demo portion of P15 because the owner has no cloud or paid-provider budget. The original live gates below remain as historical design requirements and are **unverified**, not passed. P14 local completion means validated infrastructure design and useful public-runner CI definition, with no cloud deployment. P15 uses real local Docker/React behavior and synthetic data. An actual passing hosted GitHub Actions run is required before claiming CI operational; a fresh-publication rehearsal cannot be claimed from local checks alone. The owner deferred a video, so it is optional for this release and no video is claimed. No cloud resource or paid-provider call is authorized by this revision.
+**2026-12-06 scope decision:** [ADR-0009](docs/decisions/ADR-0009-zero-cost-portfolio-release.md) supersedes the live AWS/provider portions of P14 and staging-demo portion of P15 because the owner has no cloud or paid-provider budget. The original live gates below remain as historical design requirements and are **unverified**, not passed. P14 local completion means validated infrastructure design and useful public-runner CI definition, with no cloud deployment. P15 uses real local Docker/React behavior and synthetic data. An actual passing hosted GitHub Actions run is required before claiming CI operational; a fresh-publication rehearsal cannot be claimed from local checks alone. The owner removed the video requirement; the local demo and real screenshots are the showcase. No cloud resource or paid-provider call is authorized by this revision.
 
 ## Global quality gates
 
@@ -1942,7 +1942,7 @@ Freeze a credible release and make its engineering evidence easy for recruiters 
 - Freeze dependencies, models, prompts, schemas, migrations, and evaluation dataset versions.
 - Run the complete verification matrix.
 - Resolve release-blocking defects.
-- Preserve exact dependency, schema, and dataset versions in release documentation; a tag awaits owner publication.
+- Preserve exact dependency, schema, and dataset versions in [the release record](docs/p15-release-record.md); tag the final tested public commit.
 
 ### P15-F02: README
 
@@ -1974,7 +1974,7 @@ The first screen should communicate:
 
 ### P15-F04: Demo
 
-Prepare a three-minute recording script and capture checklist for real local Docker footage showing:
+Provide a reproducible local Docker demo and real UI screenshots showing:
 
 1. upload and versioned ingestion;
 2. evidence-grounded query;
@@ -1998,12 +1998,12 @@ Prepare truthful CV bullets, interview notes, architecture walk-through, and a c
 - [x] Failure analysis includes specific failures and mitigations.
 - [x] Threat model and operational limitations are explicit.
 - [x] Lockfiles, migrations, and the frozen evaluation dataset identify local release inputs.
-- [x] The recording script, checklist, and real Docker-backed browser screenshots show actual local behaviour; no video is claimed.
+- [x] Real Docker-backed browser screenshots and the reproducible local demo show actual local behaviour; no video is required.
 - [x] CV bullets contain no invented impact or production claims.
 - [x] The exact 283-file candidate set is byte-audited for secrets, private identifiers, oversized artifacts, and licensing provenance; local-only files are excluded.
-- [ ] The audited file set is published to the verified owner account.
-- [ ] A fresh public checkout rehearsal is observed after publication.
-- [ ] An actual passing GitHub Actions run is observed after publication before calling CI operational.
+- [x] The audited file set is published to the verified owner account.
+- [x] A fresh public checkout rehearsal is observed after publication, including the Docker-backed browser journey and disposable-project cleanup at `462b0b6`.
+- [x] An actual passing GitHub Actions run is observed after publication for candidate commit `462b0b6` before calling CI operational; the final release commit still needs its own passing run.
 - [ ] The exact published inputs and evaluation version are recorded in a release tag.
 
 ## Tests and verification
@@ -2026,9 +2026,9 @@ Prepare truthful CV bullets, interview notes, architecture walk-through, and a c
 
 Status: IN PROGRESS
 
-Local evidence (2026-12-06): A Docker-backed synthetic browser run passed upload, query, citation, review, read-only viewer, evaluation display, and normal API provider-unavailable checks. The disposable PDF/version script exercised 10-to-12 bar revision and conflict reconciliation, then removed its project, local files, and credentials. Frozen P10 lexical held-out Recall@3 remains 0/7. The authenticated local endpoint comparison on the same cases measured lexical 0/7, dense 6.5/7, and explicit fused-reranked 7/7, with dense and fused empty-retrieval refusal at 0/1. Six reports and method limits are in `evaluation/p15/reports/` and `docs/p15-retrieval-comparison.md`. Frozen lock validation, format, lint, strict typing (110 files), 186 unit tests, 101 integration tests (two optional live-provider skips), frontend type/lint/nine tests/build/audit, P10 CI gate, Alembic head/drift, Compose, secret scan, documentation links/figures, and workflow validator passed locally. The rebuilt demo image scan found zero critical and zero secrets but retained 13 high, 116 medium, and 17 low findings. Publication hygiene, real screenshots, demo script/checklist, and truthful CV language are documented. P15 remains IN PROGRESS pending publication, a passing hosted CI run, fresh public checkout, and release tag. The owner deferred the video. No AWS or paid provider was used.
+Local evidence (2026-12-06): A Docker-backed synthetic browser run passed upload, query, citation, review, read-only viewer, evaluation display, and normal API provider-unavailable checks. The disposable PDF/version script exercised 10-to-12 bar revision and conflict reconciliation, then removed its project, local files, and credentials. Frozen P10 lexical held-out Recall@3 remains 0/7. The authenticated local endpoint comparison on the same cases measured lexical 0/7, dense 6.5/7, and explicit fused-reranked 7/7, with dense and fused empty-retrieval refusal at 0/1. Six reports and method limits are in `evaluation/p15/reports/` and `docs/p15-retrieval-comparison.md`. Frozen lock validation, format, lint, strict typing (110 files), 186 unit tests, 101 integration tests (two optional live-provider skips), frontend type/lint/nine tests/build/audit, P10 CI gate, Alembic head/drift, Compose, secret scan, documentation links/figures, and workflow validator passed locally. The rebuilt demo image scan found zero critical and zero secrets but retained 13 high, 116 medium, and 17 low findings. Publication hygiene, real screenshots, local demo guidance, and truthful CV language are documented. No AWS or paid provider was used. Video is outside this release scope.
 
-Final candidate audit (2026-12-06): 283 explicitly selected files, with per-file SHA-256 values in the ignored `.local-demo/p15-publication-manifest.json`; no suspected secret, private email, linked file, oversized artifact, or unlicensed third-party fixture was found. The application code has no declared repository license, as noted in the README. The owner deferred video evidence. **Only unmet gates:** publication to the verified owner account, an actual passing GitHub Actions run, fresh public checkout rehearsal, and a release tag with exact inputs. GitHub CLI authentication was verified for `Siddharth279moon`; no public run or checkout has been observed yet.
+Candidate and public-checkout evidence (2026-12-06): 283 explicitly selected files were initially published to `Siddharth279moon/evidenceOS` at `462b0b6e339a7410b88b805420e8ce6f839563cb`; the documentation candidate now contains 284 audited files. No suspected secret, private email, linked file, oversized artifact, or unlicensed third-party fixture was found. The application code has no declared repository license, as noted in the README. GitHub Actions run `47649757537` passed all three jobs for that candidate commit. A separate public checkout at the same SHA started an isolated Docker Compose stack, applied migrations through `a8d1c62f39e4`, passed 186 unit and 101 integration tests (two live-provider skips), passed nine frontend tests and build, and passed the frozen P10 CI gate. From that checkout, `EVIDENCEOS_DEMO_API_EXTERNAL=true; npm run test:e2e` passed one Docker-backed browser journey in 46.7 seconds, covering upload, citation, stale-review conflict, viewer 403, evaluation display, and normal-provider-unavailable state. Its deletion request returned HTTP 202; a subsequent database query found zero disposable `P13 synthetic review` projects. Only the isolated stack was stopped, with volumes preserved. Exact candidate inputs and limits are in [the P15 release record](docs/p15-release-record.md). **Only unmet gates:** a passing hosted CI run for the final documentation commit and a public tag pointing to that tested commit. Video is outside this release scope.
 
 ## Copy-ready Codex prompt
 
@@ -2054,6 +2054,6 @@ Under ADR-0009, local release readiness is separate from external publication ev
 - The demo uses public/synthetic data.
 - CV claims match frozen, reproducible evidence.
 
-The owner-publication follow-up requires the audited public release, a fresh public checkout rehearsal, an actual passing GitHub Actions run, and a release tag before any of those outcomes is claimed. The owner deferred a video; the local script and real screenshots remain available without a video claim.
+The owner-publication follow-up requires the audited public release, a fresh public checkout rehearsal, an actual passing GitHub Actions run, and a release tag before any of those outcomes is claimed. The video requirement was removed; the local demo and real screenshots are the available showcase.
 
 Do not create Phase P16 merely to continue working. After P15, reassess the portfolio and hiring gaps before adding scope.
