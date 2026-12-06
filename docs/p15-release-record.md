@@ -1,13 +1,13 @@
 # P15 local portfolio release record
 
-Status: **release candidate; P15 IN PROGRESS**. This record identifies the published candidate and the remaining gates. The final release commit, its hosted CI run, and the public tag will be recorded after publication. No video is part of this release.
+Status: **P15 COMPLETE** for the zero-cost local portfolio scope under ADR-0009. The [annotated v0.1.0 release](https://github.com/Siddharth279moon/evidenceOS/releases/tag/v0.1.0) identifies the tested release commit. This later `main` documentation update records completion without moving the tag. No video is part of this release.
 
-## Published candidate and reproducible inputs
+## Tagged release and reproducible inputs
 
 | Input | Exact value |
 | --- | --- |
 | Repository | [Siddharth279moon/evidenceOS](https://github.com/Siddharth279moon/evidenceOS) |
-| Candidate commit | `462b0b6e339a7410b88b805420e8ce6f839563cb` |
+| Tagged release commit | `7019524139da67e2120d05e06aa11515a2271ff5` |
 | Backend lockfile, `uv.lock` SHA-256 | `a150a7e07b4db41a85bf43b785abec92b7486d3c5efa165b64949a90ee188358` |
 | Frontend lockfile, `frontend/package-lock.json` SHA-256 | `a7a9f99ffd428853386f76fb28dd011f5dfbdafce213828d5b8ef5fdd9d8751b` |
 | Alembic head | `a8d1c62f39e4` |
@@ -20,7 +20,7 @@ Status: **release candidate; P15 IN PROGRESS**. This record identifies the publi
 
 ## Observed verification
 
-- [GitHub Actions run 47649757537](https://github.com/Siddharth279moon/evidenceOS/actions/runs/47649757537) passed backend quality, frontend, and infrastructure for the candidate commit. This was observed with GitHub CLI after publication. It is not yet a run for the final release commit.
+- [GitHub Actions run 47652661140](https://github.com/Siddharth279moon/evidenceOS/actions/runs/47652661140) passed backend quality, frontend, and infrastructure for the tagged release commit `7019524139da67e2120d05e06aa11515a2271ff5`. Its public [annotated tag](https://github.com/Siddharth279moon/evidenceOS/tree/v0.1.0) peels to that exact commit; the GitHub Release is published, neither draft nor prerelease.
 - A separate public checkout at the candidate commit started its own Docker Compose project using fresh volumes. Alembic upgraded from the baseline to `a8d1c62f39e4`. Backend results: 186 unit tests passed; 101 integration tests passed and two optional live-provider tests skipped because no credential was configured. The integration suite reported no new Alembic upgrade operations. The frozen P10 CI evaluation gate passed at Recall@3 `2.0/6` over eight CI cases.
 - The checkout frontend passed type checking, linting, nine tests, and its production build. From that same checkout, `EVIDENCEOS_DEMO_API_EXTERNAL=true; npm run test:e2e` passed its one Playwright journey in 46.7 seconds against the isolated Docker demo API at `127.0.0.1:8001` and normal API at `127.0.0.1:8000`. The [browser test](../frontend/tests/e2e/journey.spec.ts) asserted valid and malformed uploads, indexed query and cited original PDF page, stale-review conflict and saved edit, viewer mutation denial (HTTP 403), frozen evaluation display, and normal-provider-unavailable state. Its `finally` block received HTTP 202 for project deletion; a database query then found zero projects named `P13 synthetic review`. The isolated Compose stack was stopped without deleting its volumes. The original workspace and volumes were preserved.
 - The publication audit selected 284 candidate files after this record was added. Candidate-file secret, private-email, linked-file, and size checks found no issue; the secret-pattern scan passed. Documentation links and frozen claims passed across seven files. The application code has no declared reuse license. The synthetic dataset declares CC0; the separately pulled Silo object-store image is AGPL-3.0-or-later and is not included in this repository.
@@ -31,7 +31,6 @@ The frozen P10 lexical held-out Recall@3 is **0/7**. The separate authenticated 
 
 The locally scanned demo image had zero critical and zero secret findings, but **13 high**, 116 medium, and 17 low findings remain. Tenant, role, and deletion checks are local test evidence; production security is unverified. AWS infrastructure and OIDC deployment were designed and locally validated, but no AWS environment, live HTTPS, rollback, or paid provider was used. Provider cost and real-user impact are unmeasured. The available showcase is the [reproducible local demo](p15-local-demo.md) and [real UI screenshots](assets/).
 
-## Remaining release gates
+## Completion boundary
 
-1. Publish this documentation commit and observe its own passing GitHub Actions run.
-2. Create and verify an unused public tag pointing to that exact tested commit, then record P15 completion in a later status-only commit.
+The fresh-checkout browser journey, disposable-project cleanup, publication audit, documentation and secret checks, hosted three-job CI, and public annotated tag were observed. This `main` update records that completion after the tag. The tag remains on the tested `7019524` release commit; this status-only documentation commit does not alter the release artifact. Its hosted CI result is reported separately because a commit cannot contain the result of its own future run.

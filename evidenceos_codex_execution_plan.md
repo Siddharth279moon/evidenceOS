@@ -104,7 +104,7 @@ Use only `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, or `COMPLETE`.
 | P12 | Observability, performance, load testing, and cost | COMPLETE | P11 |
 | P13 | Minimal reviewer frontend | COMPLETE | P12 |
 | P14 | CI and locally validated AWS design; no deployment | COMPLETE (local scope) | P13 |
-| P15 | Zero-cost local portfolio release and synthetic demo | IN PROGRESS | P14 local scope |
+| P15 | Zero-cost local portfolio release and synthetic demo | COMPLETE | P14 local scope |
 
 **2026-12-06 scope decision:** [ADR-0009](docs/decisions/ADR-0009-zero-cost-portfolio-release.md) supersedes the live AWS/provider portions of P14 and staging-demo portion of P15 because the owner has no cloud or paid-provider budget. The original live gates below remain as historical design requirements and are **unverified**, not passed. P14 local completion means validated infrastructure design and useful public-runner CI definition, with no cloud deployment. P15 uses real local Docker/React behavior and synthetic data. An actual passing hosted GitHub Actions run is required before claiming CI operational; a fresh-publication rehearsal cannot be claimed from local checks alone. The owner removed the video requirement; the local demo and real screenshots are the showcase. No cloud resource or paid-provider call is authorized by this revision.
 
@@ -1893,7 +1893,7 @@ On main/release:
 
 - [x] Pinned local image builds, non-root execution, health checks, and vulnerability/secret scans are verified and limitations reported.
 - [x] AWS template synthesis, static lint, and OIDC workflow design validate locally; deployment workflow remains inactive outside `.github/workflows`.
-- [x] Active CI definition uses standard public runners for backend/frontend checks, relevant integration tests, secret scan, and small evaluation gate. Hosted execution remains pending.
+- [x] Active CI definition uses standard public runners for backend/frontend checks, relevant integration tests, secret scan, and small evaluation gate. Hosted execution was later observed under P15.
 - [x] Local migration/drift, readiness, regression, and synthetic endpoint evaluation pass.
 - [x] Documentation states that live HTTPS, OIDC authorization, runtime AWS secrets, deployed evaluation, rollback, and provider gates remain unverified.
 
@@ -2000,11 +2000,11 @@ Prepare truthful CV bullets, interview notes, architecture walk-through, and a c
 - [x] Lockfiles, migrations, and the frozen evaluation dataset identify local release inputs.
 - [x] Real Docker-backed browser screenshots and the reproducible local demo show actual local behaviour; no video is required.
 - [x] CV bullets contain no invented impact or production claims.
-- [x] The exact 283-file candidate set is byte-audited for secrets, private identifiers, oversized artifacts, and licensing provenance; local-only files are excluded.
+- [x] The exact 284-file release set is audited for secrets, private identifiers, oversized artifacts, and licensing provenance; local-only files are excluded.
 - [x] The audited file set is published to the verified owner account.
 - [x] A fresh public checkout rehearsal is observed after publication, including the Docker-backed browser journey and disposable-project cleanup at `462b0b6`.
-- [x] An actual passing GitHub Actions run is observed after publication for candidate commit `462b0b6` before calling CI operational; the final release commit still needs its own passing run.
-- [ ] The exact published inputs and evaluation version are recorded in a release tag.
+- [x] An actual passing [three-job GitHub Actions run 47652661140](https://github.com/Siddharth279moon/evidenceOS/actions/runs/47652661140) was observed for tagged release commit `7019524139da67e2120d05e06aa11515a2271ff5`.
+- [x] The exact published inputs and evaluation version are recorded in the public annotated [`v0.1.0` release tag](https://github.com/Siddharth279moon/evidenceOS/releases/tag/v0.1.0), which peels to the CI-tested commit `7019524139da67e2120d05e06aa11515a2271ff5`.
 
 ## Tests and verification
 
@@ -2024,11 +2024,11 @@ Prepare truthful CV bullets, interview notes, architecture walk-through, and a c
 
 ## Completion evidence
 
-Status: IN PROGRESS
+Status: COMPLETE
 
 Local evidence (2026-12-06): A Docker-backed synthetic browser run passed upload, query, citation, review, read-only viewer, evaluation display, and normal API provider-unavailable checks. The disposable PDF/version script exercised 10-to-12 bar revision and conflict reconciliation, then removed its project, local files, and credentials. Frozen P10 lexical held-out Recall@3 remains 0/7. The authenticated local endpoint comparison on the same cases measured lexical 0/7, dense 6.5/7, and explicit fused-reranked 7/7, with dense and fused empty-retrieval refusal at 0/1. Six reports and method limits are in `evaluation/p15/reports/` and `docs/p15-retrieval-comparison.md`. Frozen lock validation, format, lint, strict typing (110 files), 186 unit tests, 101 integration tests (two optional live-provider skips), frontend type/lint/nine tests/build/audit, P10 CI gate, Alembic head/drift, Compose, secret scan, documentation links/figures, and workflow validator passed locally. The rebuilt demo image scan found zero critical and zero secrets but retained 13 high, 116 medium, and 17 low findings. Publication hygiene, real screenshots, local demo guidance, and truthful CV language are documented. No AWS or paid provider was used. Video is outside this release scope.
 
-Candidate and public-checkout evidence (2026-12-06): 283 explicitly selected files were initially published to `Siddharth279moon/evidenceOS` at `462b0b6e339a7410b88b805420e8ce6f839563cb`; the documentation candidate now contains 284 audited files. No suspected secret, private email, linked file, oversized artifact, or unlicensed third-party fixture was found. The application code has no declared repository license, as noted in the README. GitHub Actions run `47649757537` passed all three jobs for that candidate commit. A separate public checkout at the same SHA started an isolated Docker Compose stack, applied migrations through `a8d1c62f39e4`, passed 186 unit and 101 integration tests (two live-provider skips), passed nine frontend tests and build, and passed the frozen P10 CI gate. From that checkout, `EVIDENCEOS_DEMO_API_EXTERNAL=true; npm run test:e2e` passed one Docker-backed browser journey in 46.7 seconds, covering upload, citation, stale-review conflict, viewer 403, evaluation display, and normal-provider-unavailable state. Its deletion request returned HTTP 202; a subsequent database query found zero disposable `P13 synthetic review` projects. Only the isolated stack was stopped, with volumes preserved. Exact candidate inputs and limits are in [the P15 release record](docs/p15-release-record.md). **Only unmet gates:** a passing hosted CI run for the final documentation commit and a public tag pointing to that tested commit. Video is outside this release scope.
+Release evidence (2026-12-06): The public repository is [Siddharth279moon/evidenceOS](https://github.com/Siddharth279moon/evidenceOS). The annotated [v0.1.0 release](https://github.com/Siddharth279moon/evidenceOS/releases/tag/v0.1.0) peels to exact tested commit `7019524139da67e2120d05e06aa11515a2271ff5`; [GitHub Actions run 47652661140](https://github.com/Siddharth279moon/evidenceOS/actions/runs/47652661140) passed its quality, infrastructure, and frontend jobs for that commit. The 284-file release set passed publication audit, documentation-link and frozen-claim checks, and secret scan; no suspected secret, private email, linked file, oversized artifact, or unlicensed third-party fixture was found. A separate public checkout at `462b0b6e339a7410b88b805420e8ce6f839563cb` started an isolated Docker Compose stack, applied migrations through `a8d1c62f39e4`, passed 186 unit and 101 integration tests (two live-provider skips), passed nine frontend tests and build, and passed the frozen P10 CI gate. From that checkout, `EVIDENCEOS_DEMO_API_EXTERNAL=true; npm run test:e2e` passed one Docker-backed browser journey in 46.7 seconds, covering upload, citation, stale-review conflict, viewer 403, evaluation display, and normal-provider-unavailable state. Its deletion request returned HTTP 202; a subsequent database query found zero disposable `P13 synthetic review` projects. Only the isolated stack was stopped, with volumes preserved. Frozen retrieval results and exact release inputs remain in [the P15 release record](docs/p15-release-record.md). This later `main` documentation update records P15 completion; it does not move the tested tag. Video is outside this release scope. No AWS or paid provider was used.
 
 ## Copy-ready Codex prompt
 
